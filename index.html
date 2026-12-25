@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>THE B2 CASEFILES · Film Noir Vocabulary</title>
+  <title>Vocab Noir</title>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,10 +11,10 @@
   <!-- html2canvas CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
-  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="sounds/music.mp3" loop></audio>
 
   <!-- ========== WELCOME MODAL ========== -->
   <div id="welcome-modal" class="modal-overlay">
@@ -25,14 +25,25 @@
       <input type="text" id="welcome-name-input" placeholder="e.g., Sam Spade" maxlength="24" autocomplete="off">
       <p class="avatar-label">CHOOSE YOUR PORTRAIT</p>
       <div class="avatar-grid" id="avatar-selector">
-        <div class="avatar-option" data-avatar="cat.png" data-voice="catvoice.mp3"><img src="cat.png" alt="Cat" onerror="this.alt='CAT'"></div>
-        <div class="avatar-option" data-avatar="girl1.png" data-voice="girl1voice.mp3"><img src="girl1.png" alt="Girl 1" onerror="this.alt='GIRL1'"></div>
-        <div class="avatar-option" data-avatar="girl2.png" data-voice="girl2voice.mp3"><img src="girl2.png" alt="Girl 2" onerror="this.alt='GIRL2'"></div>
-        <div class="avatar-option" data-avatar="man1.png" data-voice="man1voice.mp3"><img src="man1.png" alt="Man 1" onerror="this.alt='MAN1'"></div>
-        <div class="avatar-option" data-avatar="man2.png" data-voice="man2voice.mp3"><img src="man2.png" alt="Man 2" onerror="this.alt='MAN2'"></div>
-        <div class="avatar-option" data-avatar="man3.png" data-voice="man3voice.mp3"><img src="man3.png" alt="Man 3" onerror="this.alt='MAN3'"></div>
+        <div class="avatar-option" data-avatar="images/cat.png" data-voice="sounds/catvoice.mp3"><img src="images/cat.png" alt="Cat" onerror="this.alt='CAT'"></div>
+        <div class="avatar-option" data-avatar="images/girl1.png" data-voice="sounds/girl1voice.mp3"><img src="images/girl1.png" alt="Girl 1" onerror="this.alt='GIRL1'"></div>
+        <div class="avatar-option" data-avatar="images/girl2.png" data-voice="sounds/girl2voice.mp3"><img src="images/girl2.png" alt="Girl 2" onerror="this.alt='GIRL2'"></div>
+        <div class="avatar-option" data-avatar="images/man1.png" data-voice="sounds/man1voice.mp3"><img src="images/man1.png" alt="Man 1" onerror="this.alt='MAN1'"></div>
+        <div class="avatar-option" data-avatar="images/man2.png" data-voice="sounds/man2voice.mp3"><img src="images/man2.png" alt="Man 2" onerror="this.alt='MAN2'"></div>
+        <div class="avatar-option" data-avatar="images/man3.png" data-voice="sounds/man3voice.mp3"><img src="images/man3.png" alt="Man 3" onerror="this.alt='MAN3'"></div>
       </div>
-      <button id="welcome-submit" class="tactile-btn primary-btn">ENTER THE BUREAU</button>
+      <p class="avatar-label">STUDY GROUP</p>
+      <select id="welcome-group-selector" class="noir-select" aria-label="Study Group">
+        <option value="" disabled selected>— SELECT YOUR GROUP —</option>
+        <option value="A2 Mon Fri">A2 Mon Fri</option>
+        <option value="B1 Mon Fri">B1 Mon Fri</option>
+        <option value="B2 Start">B2 Start</option>
+        <option value="B2 Adults">B2 Adults</option>
+        <option value="Alice">Alice</option>
+        <option value="Tim">Tim</option>
+        <option value="Nikita">Nikita</option>
+      </select>
+      <button id="welcome-submit" class="tactile-btn primary-btn">SELECT STUDY GROUP TO ENTER</button>
     </div>
   </div>
 
@@ -54,46 +65,83 @@
     </button>
   </div>
 
-  <div id="btn-profile" class="profile-card">
-    <img id="profile-avatar-thumb" src="cat.png" alt="avatar" onerror="this.style.display='none'">
+   <div id="btn-profile" class="profile-card">
+    <span class="profile-hud-avatar">
+      <img id="profile-avatar-thumb" src="images/cat.png" alt="avatar" onerror="this.style.display='none'">
+    </span>
     <div class="profile-info">
       <span id="profile-name-display">Detective</span>
-      <span id="profile-rank-display">Rookie Informant</span>
+      <span id="profile-rank-display">Street Informant</span>
     </div>
   </div>
 
   <!-- ========== MAIN MENU ========== -->
+
   <section id="screen-menu" class="screen active">
-    <h1 class="main-title">THE B2 CASEFILES</h1>
+    <h1 class="main-title">VOCAB NOIR</h1>
+    <div class="daily-briefing-strip" id="daily-briefing-strip">
+      <div class="daily-briefing-left">
+        <span class="daily-briefing-label">DAILY BRIEFING</span>
+        <span id="daily-briefing-date" class="daily-briefing-date">2025-01-01</span>
+        <span id="daily-briefing-timer" class="daily-briefing-timer">RESETS IN 00:00:00</span>
+      </div>
+      <div class="daily-briefing-right">
+        <span id="daily-briefing-stamp" class="daily-briefing-stamp hidden">FILED</span>
+        <span id="daily-briefing-status" class="daily-briefing-status">PENDING</span>
+      </div>
+    </div>
     <div class="menu-buttons">
       <button id="btn-game-1" class="tactile-btn menu-btn amber-glow">
         <span class="btn-main-label">CASEFILES</span>
         <span class="btn-sub-label">Vocabulary Investigation</span>
       </button>
-      <button id="btn-game-2" class="tactile-btn menu-btn disabled" disabled>
-        <span class="btn-main-label">COMING SOON</span>
-        <span class="btn-sub-label">🔒 Interrogation Room — Under Investigation</span>
+      <button id="btn-game-2" class="tactile-btn menu-btn amber-glow">
+        <span class="btn-main-label">UNDERCOVER</span>
+        <span class="btn-sub-label">Dialogue Infiltration</span>
       </button>
       <button id="btn-game-3" class="tactile-btn menu-btn disabled" disabled>
         <span class="btn-main-label">COMING SOON</span>
-        <span class="btn-sub-label">🔒 Teletype Cipher — Under Investigation</span>
+        <span class="btn-sub-label">🔒 Alibi Cracker — Under Investigation</span>
+      </button>
+      <button id="btn-precinct-board" class="tactile-btn menu-btn precinct-board-btn">
+        <span class="btn-main-label">RANKINGS</span>
+        <span class="btn-sub-label">Detective Leaderboard</span>
       </button>
     </div>
   </section>
 
-  <!-- ========== SETUP SCREEN ========== -->
+  <!-- ========== CASE SETUP SCREEN ========== -->
   <section id="screen-setup" class="screen">
     <div class="setup-container">
       <h2 class="screen-title">CASE SETUP</h2>
       <p class="step-label">SELECT MODE</p>
       <div class="mode-cards">
         <div class="mode-card" data-mode="hotlead">
+          <div class="mode-card-header">
+            <span class="mode-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2 2" />
+                <path d="M9 2h6" />
+              </svg>
+              30S / LEAD
+            </span>
+          </div>
           <h3>Hot Lead</h3>
           <p>Answer questions before the time runs out. Lifelines are expendable.</p>
         </div>
         <div class="mode-card" data-mode="stakeout">
+          <div class="mode-card-header">
+            <span class="mode-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              NO TIMER
+            </span>
+          </div>
           <h3>Stakeout</h3>
-          <p>Work on the case at your own pace since there is no timer. Lifelines are unlimited, though they still cost points.</p>
+          <p>Work on the case in your tempo as there is no timer. Lifelines are infinite but still cost points.</p>
         </div>
       </div>
       <p class="step-label">QUESTION COUNT</p>
@@ -125,7 +173,7 @@
     <div id="countdown-number" class="countdown-number">3</div>
   </div>
 
-  <!-- ========== GAMEPLAY SCREEN ========== -->
+  <!-- ========== CASEFILES GAMEPLAY SCREEN ========== -->
   <section id="screen-game" class="screen">
     <div class="game-status-bar">
       <div class="timer-ring-wrapper">
@@ -159,10 +207,140 @@
     <div id="options-grid" class="options-grid"></div>
   </section>
 
-  <!-- ========== RESULTS SCREEN ========== -->
+  <!-- ========== UNDERCOVER SETUP SCREEN ========== -->
+  <section id="screen-uc-setup" class="screen">
+    <div class="setup-container uc-setup-container">
+      <h2 class="screen-title">UNDERCOVER OPERATIONS</h2>
+      <p class="step-label uc-list-label">SELECT A MISSION</p>
+      <div id="uc-mission-grid" class="uc-mission-grid"></div>
+      <div class="setup-actions uc-setup-actions">
+        <button id="btn-uc-setup-back" class="tactile-btn secondary-btn">BACK</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== UNDERCOVER BRIEFING MODAL ========== -->
+  <div id="uc-briefing-modal" class="modal-overlay hidden">
+    <div class="modal-card uc-briefing-card">
+      <div class="uc-briefing-header">
+        <div class="uc-briefing-portrait-wrap">
+          <img id="uc-briefing-portrait" src="" alt="Character" onerror="this.alt='CHARACTER'">
+        </div>
+        <div class="uc-briefing-header-info">
+          <h2 id="uc-briefing-name" class="uc-briefing-name">Character Name</h2>
+          <p id="uc-briefing-role" class="uc-briefing-role">Role</p>
+          <div class="uc-briefing-suspicion">
+            <span class="uc-briefing-susp-label">STARTING SUSPICION</span>
+            <span id="uc-briefing-susp-value" class="uc-briefing-susp-value">0%</span>
+          </div>
+        </div>
+      </div>
+      <div id="uc-briefing-text" class="briefing-text"></div>
+      <div class="briefing-actions">
+        <button id="btn-uc-start-mission" class="tactile-btn primary-btn">START MISSION</button>
+        <button id="btn-uc-briefing-back" class="tactile-btn secondary-btn">BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== UNDERCOVER TUTORIAL MODAL ========== -->
+  <div id="uc-tutorial-modal" class="uc-tutorial-overlay hidden">
+    <div class="uc-tutorial-card">
+      <h2 class="uc-tutorial-title">HOW SUSPICION WORKS</h2>
+      <p class="uc-tutorial-text" id="uc-tutorial-body"></p>
+      <div class="uc-tutorial-bar-demo">
+        <div class="uc-tutorial-bar-fill" id="uc-tutorial-fill"></div>
+      </div>
+      <p class="uc-tutorial-step" id="uc-tutorial-step">STEP 1 / 3</p>
+      <button id="btn-uc-tutorial-next" class="tactile-btn primary-btn">NEXT</button>
+    </div>
+  </div>
+
+  <!-- ========== UNDERCOVER GAMEPLAY SCREEN ========== -->
+  <section id="screen-uc-game" class="screen">
+    <div class="uc-status-bar">
+      <div class="status-badges uc-status-badges">
+        <span id="uc-step-progress">1 / 5</span>
+        <span id="uc-mission-score">0</span>
+      </div>
+      <div class="uc-lead-line" id="uc-lead-line">
+        <span class="uc-lead-dot active" data-step="0"></span>
+        <span class="uc-lead-dot" data-step="1"></span>
+        <span class="uc-lead-dot" data-step="2"></span>
+        <span class="uc-lead-dot" data-step="3"></span>
+        <span class="uc-lead-dot" data-step="4"></span>
+      </div>
+      <div class="uc-suspicion-wrap">
+        <span class="uc-suspicion-label">SUSPICION</span>
+        <div class="uc-suspicion-bar">
+          <div id="uc-suspicion-fill" class="uc-suspicion-fill" style="width: 0%;"></div>
+        </div>
+        <span id="uc-suspicion-percent" class="uc-suspicion-percent">0%</span>
+      </div>
+    </div>
+
+    <div id="uc-dialogue-card" class="uc-dialogue-card">
+      <div class="uc-npc-header">
+        <div class="uc-npc-portrait-wrap">
+          <img id="uc-npc-portrait" src="" alt="NPC" onerror="this.alt='NPC'">
+        </div>
+        <div class="uc-npc-info">
+          <div id="uc-npc-name" class="uc-npc-name">Character</div>
+          <div id="uc-npc-role" class="uc-npc-role">Role</div>
+        </div>
+      </div>
+      <p id="uc-stage-direction" class="uc-stage-direction"></p>
+      <p id="uc-npc-line" class="uc-npc-line"></p>
+      <div id="uc-reply-area" class="uc-reply-area hidden">
+        <p id="uc-npc-reply" class="uc-npc-reply"></p>
+        <div id="uc-suspicion-delta" class="uc-suspicion-delta"></div>
+        <button id="btn-uc-continue" class="tactile-btn primary-btn uc-continue-btn">CONTINUE</button>
+      </div>
+      <div id="uc-stamp-overlay" class="stamp-overlay uc-stamp-overlay">
+        <span id="uc-stamp-accomplished" class="stamp green hidden">MISSION ACCOMPLISHED</span>
+        <span id="uc-stamp-blown" class="stamp red hidden">COVER BLOWN</span>
+      </div>
+    </div>
+
+    <div id="uc-options-grid" class="uc-options-grid"></div>
+  </section>
+
+  <!-- ========== UNDERCOVER RESULTS SCREEN ========== -->
+  <section id="screen-uc-results" class="screen">
+    <div class="results-container">
+      <h2 class="screen-title">MISSION SUMMARY</h2>
+      <div class="promo-banner hidden" id="uc-promo-banner">
+        <span class="promo-banner-text" id="uc-promo-banner-text"></span>
+      </div>
+      <div class="results-grid results-grid-4">
+        <div class="result-item"><span>MISSION SCORE</span><strong id="uc-final-score">0</strong></div>
+        <div class="result-item"><span>FINAL SUSPICION</span><strong id="uc-final-suspicion">0%</strong></div>
+        <div class="result-item"><span>IDEAL REPLIES</span><strong id="uc-final-ideal">0</strong></div>
+        <div class="result-item"><span>OUTCOME</span><strong id="uc-final-outcome">Cleared</strong></div>
+      </div>
+      <div class="results-actions">
+        <button id="btn-uc-run-again" class="tactile-btn primary-btn">RUN AGAIN</button>
+        <button id="btn-uc-main-menu" class="tactile-btn secondary-btn">MAIN MENU</button>
+      </div>
+      <button id="btn-uc-print-report" class="tactile-btn report-btn">PRINT THE MISTAKE REPORT</button>
+
+      <div id="uc-mistake-paper" class="mistake-paper hidden">
+        <div id="uc-mistake-list"></div>
+      </div>
+      <div id="uc-report-actions" class="report-actions hidden">
+        <button id="btn-uc-copy-report" class="tactile-btn secondary-btn">COPY AS TEXT</button>
+        <button id="btn-uc-save-report" class="tactile-btn primary-btn">SAVE AS PNG</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CASEFILES RESULTS SCREEN ========== -->
   <section id="screen-results" class="screen">
     <div class="results-container">
       <h2 class="screen-title">CASE SUMMARY</h2>
+      <div class="promo-banner hidden" id="casefiles-promo-banner">
+        <span class="promo-banner-text" id="casefiles-promo-banner-text"></span>
+      </div>
       <div class="results-grid results-grid-4">
         <div class="result-item"><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
         <div class="result-item"><span>ACCURACY</span><strong id="final-accuracy">0%</strong></div>
@@ -187,7 +365,8 @@
 
   <!-- ========== SETTINGS MODAL ========== -->
   <div id="settings-modal" class="modal-overlay hidden">
-    <div class="modal-card">
+    <div class="modal-card settings-card">
+      <button id="btn-settings-close-x" class="close-modal-btn sticky-close-btn" aria-label="Close settings">✕</button>
       <h2 class="modal-title">SETTINGS</h2>
       <div class="settings-row">
         <span>Sound Effects</span>
@@ -197,6 +376,18 @@
         <span>Music</span>
         <button id="toggle-music" class="toggle-btn">ON</button>
       </div>
+      <div class="settings-row settings-level-row">
+        <span>Study Group</span>
+        <select id="settings-group-selector" class="noir-select" aria-label="Study Group">
+          <option value="A2 Mon Fri">A2 Mon Fri</option>
+          <option value="B1 Mon Fri">B1 Mon Fri</option>
+          <option value="B2 Start">B2 Start</option>
+          <option value="B2 Adults">B2 Adults</option>
+          <option value="Alice">Alice</option>
+          <option value="Tim">Tim</option>
+          <option value="Nikita">Nikita</option>
+        </select>
+      </div>
       <button id="btn-quit-game" class="tactile-btn danger-btn hidden">QUIT CASE TO MAIN MENU</button>
       <hr class="separator">
       <p class="placeholder-text">Bureau Preferences (More options coming soon)</p>
@@ -205,15 +396,19 @@
   </div>
 
   <!-- ========== PROFILE MODAL ========== -->
-  <div id="profile-modal" class="modal-overlay hidden">
-    <div class="modal-card profile-modal-card">
-      <button id="btn-profile-close" class="close-modal-btn">✕</button>
-      <h2 class="modal-title">DETECTIVE PROFILE</h2>
 
+<div class="modal-card profile-modal-card">
+      <div class="profile-header-bar">
+        <h2 class="modal-title profile-modal-title">DETECTIVE PROFILE</h2>
+        <button id="btn-profile-close" class="close-modal-btn" aria-label="Close profile">✕</button>
+      </div>
+
+
+      <h2 class="modal-title">DETECTIVE PROFILE</h2>
       <div class="profile-header-split">
         <div class="profile-avatar-col">
           <div id="profile-avatar-btn" class="profile-avatar-circle" title="Change portrait">
-            <img id="profile-avatar-large" src="cat.png" alt="Portrait" onerror="this.style.display='none'">
+            <img id="profile-avatar-large" src="images/cat.png" alt="Portrait" onerror="this.style.display='none'">
           </div>
         </div>
         <div class="profile-info-col">
@@ -221,7 +416,7 @@
             <span id="profile-name-modal">Detective</span>
             <button id="btn-edit-name" class="small-edit-btn" title="Edit name">✎</button>
           </div>
-          <div id="profile-rank-title" class="profile-rank-badge">Rookie Informant</div>
+          <div id="profile-rank-title" class="profile-rank-badge">Street Informant</div>
           <div class="xp-progress-wrap">
             <div class="xp-progress-label">
               <span id="xp-points-label">0 / 5,000 points</span>
@@ -235,18 +430,52 @@
 
       <p class="avatar-label">ACHIEVEMENTS</p>
       <div class="achievements-row">
-        <div class="achievement-slot">Classified Commendation (Coming Soon)</div>
-        <div class="achievement-slot">Classified Commendation (Coming Soon)</div>
-        <div class="achievement-slot">Classified Commendation (Coming Soon)</div>
+        <div class="achievement-slot clickable" data-slot="0">Locked</div>
+        <div class="achievement-slot clickable" data-slot="1">Locked</div>
+        <div class="achievement-slot clickable" data-slot="2">Locked</div>
       </div>
 
-      <div class="profile-tabs">
-        <button class="tab-btn active" data-tab="casefiles">Casefiles</button>
-        <button class="tab-btn disabled" disabled>Coming Soon (Locked)</button>
-        <button class="tab-btn disabled" disabled>Coming Soon (Locked)</button>
+      <div class="profile-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="casefiles" role="tab">CASEFILES</button>
+        <button class="tab-btn" data-tab="undercover" role="tab">UNDERCOVER</button>
+        <button class="tab-btn disabled" disabled role="tab">
+          <span class="tab-lock">🔒</span> ALIBI CRACKER
+        </button>
       </div>
-      <div id="profile-stats-content" class="stats-content"></div>
+
+  <!-- ========== ACHIEVEMENTS PICKER MODAL ========== -->
+
+  <div id="achievements-picker-modal" class="modal-overlay hidden">
+    <div class="modal-card achievements-picker-card">
+      <button id="btn-achievements-picker-close" class="close-modal-btn sticky-close-btn">✕</button>
+      <h2 class="modal-title">ACHIEVEMENTS</h2>
+      <div class="achievements-picker-scroll">
+        <h3 class="picker-section-title">CASEFILES</h3>
+        <div class="achievements-picker-grid" id="achievements-picker-grid-casefiles"></div>
+        <h3 class="picker-section-title">UNDERCOVER</h3>
+        <div class="achievements-picker-grid" id="achievements-picker-grid-undercover"></div>
+      </div>
     </div>
+  </div>
+
+  <!-- ========== RANKINGS MODAL ========== -->
+  <div id="precinct-board-modal" class="modal-overlay hidden">
+    <div class="modal-card precinct-board-card">
+      <button id="btn-precinct-board-close" class="close-modal-btn sticky-close-btn">✕</button>
+      <h2 class="modal-title">DETECTIVE RANKINGS</h2>
+      <div class="precinct-tabs">
+        <button class="precinct-tab active" data-board-tab="mygroup">MY GROUP</button>
+        <button class="precinct-tab" data-board-tab="all">ALL DETECTIVES</button>
+      </div>
+      <div id="precinct-board-status" class="precinct-board-status">LOADING...</div>
+      <div id="precinct-board-list" class="precinct-board-list"></div>
+    </div>
+  </div>
+
+  <!-- ========== ACHIEVEMENT TOOLTIP ========== -->
+  <div id="ach-tooltip" class="ach-tooltip">
+    <div class="ach-tooltip-title" id="ach-tooltip-title"></div>
+    <div class="ach-tooltip-desc" id="ach-tooltip-desc"></div>
   </div>
 
   <!-- ========== AVATAR PICKER SUB-MODAL ========== -->
@@ -255,18 +484,21 @@
       <button id="btn-avatar-picker-close" class="close-modal-btn">✕</button>
       <h2 class="modal-title">CHOOSE YOUR PORTRAIT</h2>
       <div class="avatar-grid profile-avatar-grid" id="avatar-picker-grid">
-        <div class="avatar-option" data-avatar="cat.png" data-voice="catvoice.mp3"><img src="cat.png" alt="Cat" onerror="this.alt='CAT'"></div>
-        <div class="avatar-option" data-avatar="girl1.png" data-voice="girl1voice.mp3"><img src="girl1.png" alt="Girl 1" onerror="this.alt='GIRL1'"></div>
-        <div class="avatar-option" data-avatar="girl2.png" data-voice="girl2voice.mp3"><img src="girl2.png" alt="Girl 2" onerror="this.alt='GIRL2'"></div>
-        <div class="avatar-option" data-avatar="man1.png" data-voice="man1voice.mp3"><img src="man1.png" alt="Man 1" onerror="this.alt='MAN1'"></div>
-        <div class="avatar-option" data-avatar="man2.png" data-voice="man2voice.mp3"><img src="man2.png" alt="Man 2" onerror="this.alt='MAN2'"></div>
-        <div class="avatar-option" data-avatar="man3.png" data-voice="man3voice.mp3"><img src="man3.png" alt="Man 3" onerror="this.alt='MAN3'"></div>
+        <div class="avatar-option" data-avatar="images/cat.png" data-voice="sounds/catvoice.mp3"><img src="images/cat.png" alt="Cat" onerror="this.alt='CAT'"></div>
+        <div class="avatar-option" data-avatar="images/girl1.png" data-voice="sounds/girl1voice.mp3"><img src="images/girl1.png" alt="Girl 1" onerror="this.alt='GIRL1'"></div>
+        <div class="avatar-option" data-avatar="images/girl2.png" data-voice="sounds/girl2voice.mp3"><img src="images/girl2.png" alt="Girl 2" onerror="this.alt='GIRL2'"></div>
+        <div class="avatar-option" data-avatar="images/man1.png" data-voice="sounds/man1voice.mp3"><img src="images/man1.png" alt="Man 1" onerror="this.alt='MAN1'"></div>
+        <div class="avatar-option" data-avatar="images/man2.png" data-voice="sounds/man2voice.mp3"><img src="images/man2.png" alt="Man 2" onerror="this.alt='MAN2'"></div>
+        <div class="avatar-option" data-avatar="images/man3.png" data-voice="sounds/man3voice.mp3"><img src="images/man3.png" alt="Man 3" onerror="this.alt='MAN3'"></div>
       </div>
     </div>
   </div>
 
   <!-- scripts -->
-  <script src="questions.js"></script>
-  <script src="game.js"></script>
+   <!-- scripts -->
+  <script src="questions.js?v=16"></script>
+  <script src="undercover.js?v=16"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="game.js?v=16"></script>
 </body>
 </html>
